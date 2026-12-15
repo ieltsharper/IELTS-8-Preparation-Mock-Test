@@ -22,7 +22,8 @@ body.mock main *:not(.splitter):not(button):not(select):not(option) {
   -webkit-user-select: text;
   user-select: text;
 }
-body.mock input[type='text'] {
+body.mock input[type='text'],
+body.mock .ih-note textarea {
   -webkit-user-select: text;
   user-select: text;
 }

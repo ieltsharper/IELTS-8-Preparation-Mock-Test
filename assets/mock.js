@@ -261,7 +261,7 @@
     ['contextmenu', 'dragstart', 'drop', 'dragover'].forEach(function (t) { document.addEventListener(t, stop); });
     document.addEventListener('selectstart', function (e) {
       var el = elOf(e.target);
-      var ok = el && (el.closest('input[type="text"]') || (mainEl && mainEl.contains(el) && !el.closest('.splitter,button,select')));
+      var ok = el && (el.closest('input[type="text"], .ih-note textarea') || (mainEl && mainEl.contains(el) && !el.closest('.splitter,button,select')));
       if (!ok) e.preventDefault();
     });
     function copyOrCut(e) {
