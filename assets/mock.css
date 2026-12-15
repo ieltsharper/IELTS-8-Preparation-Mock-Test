@@ -130,3 +130,16 @@ body.mock main.single .splitter { display: none; }
 .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
 
 [hidden]{display:none !important}
+
+/* ---- Results page ---- */
+.res-card { margin: 0 0 1.25rem; }
+.res-score { font-size: 1.15rem; margin: 0 0 0.75rem; }
+.res-score strong { color: var(--heading); }
+.res-table { width: 100%; font-size: 0.95rem; }
+.res-table th { background: var(--brand-soft); font-size: 0.85rem; }
+.res-table td.q { width: 3rem; font-weight: 700; text-align: center; }
+.res-table td.mark { width: 2.5rem; text-align: center; font-weight: 700; }
+.res-table tr.right td.mark { color: var(--ok); }
+.res-table tr.wrong td.mark { color: var(--danger); }
+.res-table tr.wrong { background: var(--danger-soft); }
+.res-table .blank { color: var(--muted); font-style: italic; }

@@ -30,7 +30,16 @@
 
   var script = document.currentScript;
   var PAGE = script ? script.getAttribute('data-page') : '';
-  if (PAGE === 'home') home(); else if (PAGE === 'test') testPage();
+  function bothDone(n) {
+    return ['listening', 'reading'].every(function (s) { var st = readState(s, n); return st && st.submitted; });
+  }
+  function post(action, payload) {
+    return fetch(API_URL, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', credentials: 'omit',
+      body: JSON.stringify({ action: action, token: token(), payload: payload })
+    }).then(function (r) { return r.json(); });
+  }
+  if (PAGE === 'home') home(); else if (PAGE === 'test') testPage(); else if (PAGE === 'results') results();
 
   /* ------------------------------------------------------------------ home */
   function home() {
@@ -59,6 +68,7 @@
         else if (st && st.started) stEl.textContent = 'In progress: open to continue';
         else stEl.textContent = 'Not started';
       });
+      $('#results-card').hidden = !(n && bothDone(n));
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -69,6 +79,37 @@
       draw();
     });
     draw();
+  }
+
+  /* ------------------------------------------------------------------ results page */
+  function results() {
+    var n = storedName(), err = $('#res-error'), wait = $('#res-wait'), out = $('#res-body');
+    if (!n) { location.replace('index.html'); return; }
+    $('#res-who').textContent = 'Results for ' + n;
+    var ls = readState('listening', n), rs = readState('reading', n);
+    if (!ls || !rs || !ls.submitted || !rs.submitted) {
+      wait.hidden = true;
+      err.textContent = 'Your results are shown after you finish both Listening and Reading on this device.';
+      return;
+    }
+    post('mocktest.review', { test: TEST, name: n, listening: JSON.stringify(ls.answers || {}), reading: JSON.stringify(rs.answers || {}) })
+      .then(function (env) {
+        wait.hidden = true;
+        if (!env.ok) { err.textContent = (env.error && env.error.message) || 'Something went wrong.'; return; }
+        var total = 0, max = 0, html = '';
+        env.data.sections.forEach(function (sec) {
+          total += sec.correct; max += sec.total;
+          html += '<section class="q-group res-card"><h2>' + (sec.section === 'listening' ? 'Listening' : 'Reading') + '</h2>' +
+            '<p class="res-score"><strong>' + sec.correct + ' / ' + sec.total + '</strong> correct · band <strong>' + esc(sec.band) + '</strong></p>' +
+            '<table class="res-table"><thead><tr><th>Q</th><th>Your answer</th><th>Correct answer</th><th></th></tr></thead><tbody>' +
+            sec.items.map(function (i) {
+              return '<tr class="' + (i.ok ? 'right' : 'wrong') + '"><td class="q">' + i.q + '</td><td>' +
+                (i.given ? esc(i.given) : '<span class="blank">(blank)</span>') + '</td><td>' + esc(i.right) +
+                '</td><td class="mark" aria-label="' + (i.ok ? 'correct' : 'wrong') + '">' + (i.ok ? '✓' : '✗') + '</td></tr>';
+            }).join('') + '</tbody></table></section>';
+        });
+        out.innerHTML = '<p class="res-score">Total: <strong>' + total + ' / ' + max + '</strong></p>' + html;
+      }).catch(function () { wait.hidden = true; err.textContent = 'No connection. Check your internet and reload this page.'; });
   }
 
   /* ------------------------------------------------------------------ test page */
@@ -254,12 +295,14 @@
     }
     function finishedScreen(already) {
       active = false; body.classList.add('locked');
-      var next = SECTION === 'listening'
-        ? { label: 'Go to the Reading test', href: 'index.html', primary: true }
-        : { label: 'Back to the start page', href: 'index.html', primary: true };
+      var both = bothDone(name);
+      var other = SECTION === 'listening' ? 'Reading' : 'Listening';
+      var next = both ? { label: 'See my results and answers', href: 'results.html', primary: true }
+        : { label: SECTION === 'listening' ? 'Go to the Reading test' : 'Go to the start page', href: 'index.html', primary: true };
       showModal(already ? 'Your answers are already with your teacher' : 'Your answers have been sent',
-        'Your teacher has your answers' + (st.auto ? ' (the test was submitted automatically: ' + esc(st.auto) + ')' : '') +
-        '. Your score is not shown here; your teacher will tell you your result.', [next]);
+        'Your teacher has your answers' + (st.auto ? ' (the test was submitted automatically: ' + esc(st.auto) + ')' : '') + '. ' +
+        (both ? 'You have finished both tests. You can now see your score and the answer key.'
+              : 'Your score and the answer key are shown after you finish the ' + other + ' test too.'), [next]);
     }
     function send() {
       var tok = token();

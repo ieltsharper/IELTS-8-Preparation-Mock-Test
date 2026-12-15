@@ -181,7 +181,7 @@ RULES = """<ul class="rules">
 <li>This is a <strong>real test</strong>. You can do each part <strong>once</strong>, and you cannot go back after you submit.</li>
 <li><strong>Do not leave this page</strong>: no other tab, window or app, no dictionary, no translator, no AI. If you leave, it is counted and your teacher is told. <strong>On the third time, your test is submitted automatically.</strong></li>
 <li>Do not reload or close this page. You cannot copy, paste or select text.</li>
-<li>Your score is <strong>not shown</strong> after you submit. Your teacher gets your answers and your score.</li>
+<li>Your teacher gets your answers and your score. <strong>You see your score and the answer key only after you have finished both Listening and Reading.</strong></li>
 </ul>"""
 
 
@@ -213,6 +213,11 @@ def build_index(lis, rea):
 <li><a href="reading.html" id="go-reading" class="locked-link"><span><span class="item-title">Reading</span><span class="item-note">3 passages · 40 questions · 60 minutes</span></span><span class="state" id="st-reading">Not started</span></a></li>
 </ul>
 <p class="note" id="home-msg" role="status"></p>
+</section>
+<section class="q-group" id="results-card" hidden>
+<h2>Your results</h2>
+<p>You have finished both tests. See your score and the correct answers.</p>
+<a class="btn btn-primary" href="results.html" id="go-results">See my results and answers</a>
 </section>
 </main>
 <script src="assets/mock.js" data-page="home"></script>
@@ -308,13 +313,30 @@ def build_reading(data):
             + gate + FOOT + '<script src="assets/mock.js" data-page="test"></script>\n</body>\n</html>\n')
 
 
+def build_results():
+    return head(TITLE + " · Results") + """<body class="mock-home mock-results">
+""" + TOPBAR % "IELTS Harper Portal" + """<main class="container">
+<h1>Your results</h1>
+<p class="summary" id="res-who"></p>
+<p class="name-error" id="res-error" role="alert"></p>
+<p class="note" id="res-wait" role="status">Loading your results…</p>
+<div id="res-body"></div>
+<p><a class="btn" href="index.html">Back to the start page</a></p>
+</main>
+<script src="assets/mock.js" data-page="results"></script>
+</body>
+</html>
+"""
+
+
 def main():
     lis = json.loads((ROOT / "data" / "listening.json").read_text(encoding="utf8"))
     rea = json.loads((ROOT / "data" / "reading.json").read_text(encoding="utf8"))
     (ROOT / "index.html").write_text(build_index(lis, rea), encoding="utf8")
     (ROOT / "listening.html").write_text(build_listening(lis), encoding="utf8")
     (ROOT / "reading.html").write_text(build_reading(rea), encoding="utf8")
-    for f in ("index.html", "listening.html", "reading.html"):
+    (ROOT / "results.html").write_text(build_results(), encoding="utf8")
+    for f in ("index.html", "listening.html", "reading.html", "results.html"):
         print(f, (ROOT / f).stat().st_size)
 
 
