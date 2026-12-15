@@ -237,16 +237,64 @@
       });
     });
 
-    /* ---- no copying, no looking things up ---- */
+    /* ---- copying: from the test text (or an answer box) into an answer box, nothing else ---- */
+    var mainEl = $('main'), lastCopied = '', toastEl = document.createElement('div'), toastT = 0;
+    toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); toastEl.hidden = true;
+    body.appendChild(toastEl);
+    function toast(t) {
+      toastEl.textContent = t; toastEl.hidden = false;
+      clearTimeout(toastT); toastT = setTimeout(function () { toastEl.hidden = true; }, 3500);
+    }
+    function plain(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+    function elOf(n) { return n && (n.nodeType === 1 ? n : n.parentElement); }
+    function isBox(el) { return !!(el && el.matches && el.matches('input[type="text"][data-q]')); }
+    function inTest(sel) {
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return false;
+      var a = elOf(sel.anchorNode), f = elOf(sel.focusNode);
+      return !!(a && f && mainEl && mainEl.contains(a) && mainEl.contains(f));
+    }
+    function boxText() {
+      var el = document.activeElement;
+      return isBox(el) && el.selectionEnd > el.selectionStart ? el.value.slice(el.selectionStart, el.selectionEnd) : '';
+    }
     function stop(e) { e.preventDefault(); }
-    ['contextmenu', 'copy', 'cut', 'paste', 'dragstart', 'drop', 'dragover'].forEach(function (t) { document.addEventListener(t, stop); });
+    ['contextmenu', 'dragstart', 'drop', 'dragover'].forEach(function (t) { document.addEventListener(t, stop); });
     document.addEventListener('selectstart', function (e) {
-      if (!(e.target && e.target.closest && e.target.closest('input[type="text"]'))) e.preventDefault();
+      var el = elOf(e.target);
+      var ok = el && (el.closest('input[type="text"], .ih-note textarea') || (mainEl && mainEl.contains(el) && !el.closest('.splitter,button,select')));
+      if (!ok) e.preventDefault();
+    });
+    function copyOrCut(e) {
+      var own = boxText(), text = own, sel = window.getSelection();
+      if (!own) {
+        if (e.type === 'cut' || !inTest(sel)) { e.preventDefault(); return; }
+        text = sel.toString();
+      }
+      text = plain(text);
+      if (!text) { e.preventDefault(); return; }
+      lastCopied = text;
+      // Test text goes to the clipboard as plain text (no formatting); a copy or cut inside an answer box runs as normal.
+      if (!own && e.clipboardData) { e.clipboardData.setData('text/plain', text); e.preventDefault(); }
+    }
+    document.addEventListener('copy', copyOrCut);
+    document.addEventListener('cut', copyOrCut);
+    document.addEventListener('paste', function (e) {
+      e.preventDefault();
+      var el = document.activeElement;
+      if (!active || !isBox(el)) return;
+      var text = plain(e.clipboardData && e.clipboardData.getData('text/plain'));
+      if (!text || text !== lastCopied) { toast('You can only paste text that you copied from the test.'); return; }
+      var s = el.selectionStart, en = el.selectionEnd;
+      var room = (el.maxLength > 0 ? el.maxLength : 1e9) - (el.value.length - (en - s));
+      if (room <= 0) return;
+      el.setRangeText(text.slice(0, room), s, en, 'end');
+      el.dispatchEvent(new Event('input', { bubbles: true }));
     });
     document.addEventListener('keydown', function (e) {
       var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
       if (k === 'f12' || k === 'f3' || k === 'printscreen') { e.preventDefault(); return; }
-      if (mod && ['c', 'x', 'v', 'a', 'p', 's', 'u', 'f', 'g', 'j', 'd', 'o'].indexOf(k) >= 0) { e.preventDefault(); return; }
+      if (mod && k === 'a' && isBox(e.target)) return; // select all inside an answer box only
+      if (mod && ['a', 'p', 's', 'u', 'f', 'g', 'j', 'd', 'o'].indexOf(k) >= 0) { e.preventDefault(); return; }
       if (mod && e.shiftKey && ['i', 'j', 'c', 'k'].indexOf(k) >= 0) e.preventDefault();
     }, true);
     window.addEventListener('beforeunload', function (e) {

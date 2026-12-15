@@ -165,13 +165,14 @@ def render_group(g):
     raise SystemExit("unknown group type " + t)
 
 
-def head(title, depth_assets="assets"):
+def head(title, depth_assets="assets", annotate=False):
+    extra = '<link rel="stylesheet" href="%s/ih-annotate.css">\n' % depth_assets if annotate else ""
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<meta name="robots" content="noindex, nofollow">\n<meta name="referrer" content="no-referrer">\n'
             '<meta http-equiv="Content-Security-Policy" content="%s">\n<title>%s</title>\n'
-            '<link rel="stylesheet" href="%s/theme.css">\n<link rel="stylesheet" href="%s/mock.css">\n</head>\n'
-            % (CSP, esc(title), depth_assets, depth_assets))
+            '<link rel="stylesheet" href="%s/theme.css">\n<link rel="stylesheet" href="%s/mock.css">\n%s</head>\n'
+            % (CSP, esc(title), depth_assets, depth_assets, extra))
 
 
 TOPBAR = ('<header class="topbar"><div class="topbar-inner"><span class="brand"><span class="brand-mark" aria-hidden="true">IH</span>'
@@ -180,7 +181,7 @@ TOPBAR = ('<header class="topbar"><div class="topbar-inner"><span class="brand">
 RULES = """<ul class="rules">
 <li>This is a <strong>real test</strong>. You can do each part <strong>once</strong>, and you cannot go back after you submit.</li>
 <li><strong>Do not leave this page</strong>: no other tab, window or app, no dictionary, no translator, no AI. If you leave, it is counted and your teacher is told. <strong>On the third time, your test is submitted automatically.</strong></li>
-<li>Do not reload or close this page. You cannot copy, paste or select text.</li>
+<li>Do not reload or close this page. You can select and highlight text in the test, and copy it into an answer box. Pasting anything that was not copied from the test does not work.</li>
 <li>Your teacher gets your answers and your score. <strong>You see your score and the answer key only after you have finished both Listening and Reading.</strong></li>
 </ul>"""
 
@@ -253,6 +254,10 @@ FOOT = """<div class="name-overlay" id="modal" hidden role="alertdialog" aria-mo
 """
 
 
+# Highlight and Note tool (same as the Listening tests): the areas that can be highlighted.
+ANNOTATE = '<script src="assets/ih-annotate.js" data-roots="%s"></script>\n'
+
+
 def build_listening(data):
     parts = data["parts"]
     bodies = []
@@ -265,7 +270,7 @@ def build_listening(data):
                    '<p>You will hear four recordings. <strong>Each recording is played once only</strong> and you cannot pause it. Answer the questions while you listen. At the end you have 2 minutes to check your answers, then the test is submitted.</p>',
                    RULES + '<p class="sound-row"><button type="button" class="btn" id="sound-test">Test my sound</button> <span id="sound-msg" class="note"></span></p>',
                    "Start the Listening test")
-    return (head(TITLE + " · Listening") + '<body class="reading mock locked" data-section="listening" data-total="40">\n' + TOPBAR % "IELTS 8 Preparation Mock Test"
+    return (head(TITLE + " · Listening", annotate=True) + '<body class="reading mock locked" data-section="listening" data-total="40">\n' + TOPBAR % "IELTS 8 Preparation Mock Test"
             + '<div class="toolbar" role="region" aria-label="Test controls"><p class="toolbar-title">Listening</p>'
             '<p class="audio-state" id="audio-state" role="status">Part 1 of 4</p>'
             '<div class="timer-wrap" id="check-wrap" hidden><span class="timer" id="timer" role="timer">2:00</span></div>'
@@ -276,7 +281,7 @@ def build_listening(data):
             '<main class="split single"><section class="pane questions-pane" id="qpane" aria-label="Questions">' + "".join(bodies) + '</section></main>\n'
             '<footer class="progress-bar" aria-label="Progress"><div class="pb-track" aria-hidden="true"><div class="pb-fill" id="pb-fill"></div></div>'
             '<nav class="q-nav" aria-label="Question navigator, filled numbers are answered">' + nav_buttons() + '</nav></footer>\n'
-            + gate + FOOT + '<script src="assets/mock.js" data-page="test"></script>\n</body>\n</html>\n')
+            + gate + FOOT + ANNOTATE % ".q-group" + '<script src="assets/mock.js" data-page="test"></script>\n</body>\n</html>\n')
 
 
 def build_reading(data):
@@ -301,7 +306,7 @@ def build_reading(data):
     gate = GATE % ("Reading test",
                    '<p>You have <strong>60 minutes</strong> to read three passages and answer 40 questions. There is no extra time to copy answers. When the time is up, your answers are submitted automatically.</p>',
                    RULES, "Start the Reading test")
-    return (head(TITLE + " · Reading") + '<body class="reading mock locked" data-section="reading" data-total="40" data-minutes="60">\n' + TOPBAR % "IELTS 8 Preparation Mock Test"
+    return (head(TITLE + " · Reading", annotate=True) + '<body class="reading mock locked" data-section="reading" data-total="40" data-minutes="60">\n' + TOPBAR % "IELTS 8 Preparation Mock Test"
             + '<div class="toolbar" role="region" aria-label="Test controls"><p class="toolbar-title">Reading</p>'
             '<div class="timer-wrap"><span class="timer" id="timer" role="timer" aria-label="Time left">60:00</span></div>'
             '<p class="answered"><strong id="answered">0</strong> / 40 answered</p>'
@@ -310,7 +315,7 @@ def build_reading(data):
             '<main class="parts" id="qpane">' + "".join(panes) + '</main>\n'
             '<footer class="progress-bar" aria-label="Progress"><div class="pb-track" aria-hidden="true"><div class="pb-fill" id="pb-fill"></div></div>'
             '<nav class="q-nav" aria-label="Question navigator, filled numbers are answered">' + nav_buttons() + '</nav></footer>\n'
-            + gate + FOOT + '<script src="assets/mock.js" data-page="test"></script>\n</body>\n</html>\n')
+            + gate + FOOT + ANNOTATE % ".passage, .q-group" + '<script src="assets/mock.js" data-page="test"></script>\n</body>\n</html>\n')
 
 
 def build_results():

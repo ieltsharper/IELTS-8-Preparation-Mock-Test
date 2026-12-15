@@ -8,7 +8,8 @@
 }
 .test-badge:hover { background: var(--brand-soft); }
 
-/* Nothing can be selected, copied, dragged or looked up: no text selection means no "look up" menu. */
+/* Only the test itself (passages and questions) can be selected, so that a word or phrase can be copied into an
+   answer box. The bars, buttons and pop-ups stay unselectable. Nothing can be dragged. */
 body.mock,
 body.mock * {
   -webkit-user-select: none;
@@ -16,10 +17,36 @@ body.mock * {
   -webkit-touch-callout: none;
   -webkit-user-drag: none;
 }
-body.mock input[type='text'] {
+body.mock main,
+body.mock main *:not(.splitter):not(button):not(select):not(option) {
   -webkit-user-select: text;
   user-select: text;
 }
+body.mock input[type='text'],
+body.mock .ih-note textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Short message when a paste is refused. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  z-index: 120;
+  max-width: min(92vw, 460px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #1c1917;
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.toast[hidden] { display: none; }
 body.mock-home { -webkit-user-select: none; user-select: none; }
 body.mock-home input[type='text'] { -webkit-user-select: text; user-select: text; }
 
