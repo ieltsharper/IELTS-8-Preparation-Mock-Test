@@ -1,0 +1,241 @@
+{
+  "parts": [
+    {
+      "n": 1,
+      "title": "Part 1",
+      "audio": "audio/part1.mp3",
+      "groups": [
+        {
+          "type": "notes",
+          "from": 1,
+          "to": 10,
+          "head": "Questions 1–10",
+          "instr": ["Complete the notes below.", "Write **ONE WORD AND/OR A NUMBER** for each answer."],
+          "lines": [
+            {"k": "title", "t": "Advice on family visit"},
+            {"k": "h", "t": "Accommodation"},
+            {"k": "b", "t": "[[1]] Hotel on George Street"},
+            {"k": "b", "t": "cost of family room per night: £ [[2]] (approx.)"},
+            {"k": "h", "t": "Recommended trips"},
+            {"k": "b", "t": "a [[3]] tour of the city centre (starts in Carlton Square)"},
+            {"k": "b", "t": "a trip by [[4]] to the old fort"},
+            {"k": "h", "t": "Science Museum"},
+            {"k": "b", "t": "best day to visit: [[5]]"},
+            {"k": "b", "t": "see the exhibition about [[6]] which opens soon"},
+            {"k": "h", "t": "Food"},
+            {"k": "b", "t": "Clacton Market:"},
+            {"k": "sb", "t": "good for [[7]] food"},
+            {"k": "sb", "t": "need to have lunch before [[8]] p.m."},
+            {"k": "h", "t": "Theatre tickets"},
+            {"k": "b", "t": "save up to [[9]] % on ticket prices at bargaintickets.com"},
+            {"k": "h", "t": "Free activities"},
+            {"k": "b", "t": "Blakewell Gardens:"},
+            {"k": "b", "t": "Roots Music Festival"},
+            {"k": "b", "t": "climb Telegraph Hill to see a view of the [[10]]"}
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Part 2",
+      "audio": "audio/part2.mp3",
+      "groups": [
+        {
+          "type": "multi",
+          "from": 11,
+          "to": 12,
+          "head": "Questions 11 and 12",
+          "instr": ["Choose **TWO** letters, **A–E**."],
+          "prompt": "Which TWO things does the speaker say about visiting the football stadium with children?",
+          "options": {
+            "A": "Children can get their photo taken with a football player.",
+            "B": "There is a competition for children today.",
+            "C": "Parents must stay with their children at all times.",
+            "D": "Children will need sunhats and drinks.",
+            "E": "The café has a special offer on meals for children."
+          }
+        },
+        {
+          "type": "multi",
+          "from": 13,
+          "to": 14,
+          "head": "Questions 13 and 14",
+          "instr": ["Choose **TWO** letters, **A–E**."],
+          "prompt": "Which TWO features of the stadium tour are new this year?",
+          "options": {
+            "A": "VIP tour",
+            "B": "360 cinema experience",
+            "C": "audio guide",
+            "D": "dressing room tour",
+            "E": "tours in other languages"
+          }
+        },
+        {
+          "type": "box",
+          "from": 15,
+          "to": 20,
+          "head": "Questions 15–20",
+          "instr": [
+            "Which event in the history of football in the UK took place in each of the following years?",
+            "Choose **SIX** answers from the box and write the correct letter, **A–H**, next to Questions 15–20."
+          ],
+          "boxTitle": "Events in the history of football",
+          "options": {
+            "A": "the introduction of pay for the players",
+            "B": "a change to the design of the goal",
+            "C": "the first use of lights for matches",
+            "D": "the introduction of goalkeepers",
+            "E": "the first international match",
+            "F": "two changes to the rules of the game",
+            "G": "the introduction of fee for spectators",
+            "H": "an agreement on the length of a game"
+          },
+          "items": [
+            {"n": 15, "t": "1870"},
+            {"n": 16, "t": "1874"},
+            {"n": 17, "t": "1875"},
+            {"n": 18, "t": "1877"},
+            {"n": 19, "t": "1878"},
+            {"n": 20, "t": "1880"}
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Part 3",
+      "audio": "audio/part3.mp3",
+      "groups": [
+        {
+          "type": "multi",
+          "from": 21,
+          "to": 22,
+          "head": "Questions 21 and 22",
+          "instr": ["Choose **TWO** letters, **A–E**."],
+          "prompt": "Which TWO benefits of learning to write by hand were new to the students?",
+          "options": {
+            "A": "improved fine motor skills",
+            "B": "improved memory",
+            "C": "improved concentration",
+            "D": "improved imagination",
+            "E": "improved spatial awareness"
+          }
+        },
+        {
+          "type": "multi",
+          "from": 23,
+          "to": 24,
+          "head": "Questions 23 and 24",
+          "instr": ["Choose **TWO** letters, **A–E**."],
+          "prompt": "For children with dyspraxia, which TWO problems with handwriting do the students think are easiest to correct?",
+          "options": {
+            "A": "not spacing letters correctly",
+            "B": "not writing in a straight line",
+            "C": "applying too much pressure when writing",
+            "D": "confusing letter shapes",
+            "E": "writing very slowly"
+          }
+        },
+        {
+          "type": "mcq",
+          "from": 25,
+          "to": 30,
+          "head": "Questions 25–30",
+          "instr": ["Choose the correct letter, **A**, **B** or **C**."],
+          "title": "Teaching handwriting",
+          "items": [
+            {
+              "n": 25,
+              "q": "What does the woman say about using laptops to teach writing to children with dyslexia?",
+              "options": {
+                "A": "Children often lack motivation to learn that way.",
+                "B": "Children become fluent relatively quickly.",
+                "C": "Children react more positively if they make a mistake."
+              }
+            },
+            {
+              "n": 26,
+              "q": "When discussing whether to teach cursive or print writing, the woman thinks that",
+              "options": {
+                "A": "cursive writing disadvantages a certain group of children.",
+                "B": "print writing is associated with lower academic performance.",
+                "C": "most teachers in the UK prefer a traditional approach to handwriting."
+              }
+            },
+            {
+              "n": 27,
+              "q": "According to the students, what impact does poor handwriting have on exam performance?",
+              "options": {
+                "A": "There is evidence to suggest grades are affected by poor handwriting.",
+                "B": "Neat handwriting is less important now than it used to be.",
+                "C": "Candidates write more slowly and produce shorter answers."
+              }
+            },
+            {
+              "n": 28,
+              "q": "What prediction does the man make about the future of handwriting?",
+              "options": {
+                "A": "Touch typing will be taught before writing by hand.",
+                "B": "Children will continue to learn to write by hand.",
+                "C": "People will dislike handwriting on digital devices."
+              }
+            },
+            {
+              "n": 29,
+              "q": "The woman is concerned that relying on digital devices has made it difficult for her to",
+              "options": {
+                "A": "take detailed notes.",
+                "B": "spell and punctuate.",
+                "C": "read old documents."
+              }
+            },
+            {
+              "n": 30,
+              "q": "How do the students feel about their own handwriting?",
+              "options": {
+                "A": "concerned they are unable to write quickly",
+                "B": "embarrassed by comments made about it",
+                "C": "regretful that they have lost the habit"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Part 4",
+      "audio": "audio/part4.mp3",
+      "groups": [
+        {
+          "type": "notes",
+          "from": 31,
+          "to": 40,
+          "head": "Questions 31–40",
+          "instr": ["Complete the notes below.", "Write **ONE WORD ONLY** for each answer."],
+          "lines": [
+            {"k": "title", "t": "Research in the area around the Chembe Bird Sanctuary"},
+            {"k": "h", "t": "The importance of birds of prey to the local communities"},
+            {"k": "b", "t": "They destroy [[31]] and other rodents."},
+            {"k": "b", "t": "They help to prevent farmers from being bitten by [[32]]"},
+            {"k": "b", "t": "They have been an important part of the local culture for many years."},
+            {"k": "b", "t": "They now support the economy by encouraging [[33]] in the area."},
+            {"k": "h", "t": "Falling numbers of birds of prey"},
+            {"k": "b", "t": "The birds may be accidentally killed"},
+            {"k": "sb", "t": "by [[34]] when they are hunting or sleeping"},
+            {"k": "sb", "t": "by electrocution from contact with power lines, especially at times when there is a lot of [[35]]"},
+            {"k": "b", "t": "Local farmers may illegally shoot them or [[36]] them."},
+            {"k": "h", "t": "Ways of protecting chickens from birds of prey"},
+            {"k": "b", "t": "clearing away vegetation from the area (unhelpful)"},
+            {"k": "b", "t": "providing a [[37]] for chickens (expensive)"},
+            {"k": "b", "t": "frightening birds of prey by"},
+            {"k": "sb", "t": "keeping a [[38]]"},
+            {"k": "sb", "t": "making a [[39]] - e.g. with metal objects"},
+            {"k": "b", "t": "A [[40]] of methods is usually most effective."}
+          ]
+        }
+      ]
+    }
+  ]
+}

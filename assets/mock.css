@@ -1,0 +1,132 @@
+/* Test mode on top of the portal look (theme.css). */
+
+.test-badge {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand);
+  cursor: default;
+}
+.test-badge:hover { background: var(--brand-soft); }
+
+/* Nothing can be selected, copied, dragged or looked up: no text selection means no "look up" menu. */
+body.mock,
+body.mock * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+body.mock input[type='text'] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+body.mock-home { -webkit-user-select: none; user-select: none; }
+body.mock-home input[type='text'] { -webkit-user-select: text; user-select: text; }
+
+@media print {
+  body { display: none !important; }
+}
+
+/* Nothing of the test is visible until the student has pressed Start. */
+body.locked main,
+body.locked .part-tabs,
+body.locked .progress-bar,
+body.locked .toolbar { visibility: hidden; }
+
+.shield { display: none; }
+body.away .shield {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--card);
+}
+
+/* ---- Home ---- */
+.rules { margin: 0 0 10px; padding-left: 1.2em; line-height: 1.55; }
+.rules li { margin-bottom: 6px; }
+.note { color: var(--muted); font-size: 0.9rem; margin: 8px 0 0; }
+#name-form label { display: block; font-weight: 600; margin-bottom: 6px; }
+#name-form input { width: 100%; max-width: 420px; box-sizing: border-box; padding: 10px 12px; font-size: 1rem; }
+.who { margin: 10px 0 0; }
+.mock-menu { list-style: none; padding: 0; margin: 0; }
+.mock-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+}
+.mock-menu a:hover { background: var(--brand-soft); }
+.mock-menu .item-title { display: block; font-weight: 700; font-size: 1.1rem; color: var(--heading); }
+.mock-menu .item-note { display: block; color: var(--muted); font-size: 0.9rem; }
+.mock-menu .state { font-weight: 700; color: var(--brand); white-space: nowrap; }
+.mock-menu a.locked-link { opacity: 0.5; pointer-events: none; }
+.mock-menu a.done { opacity: 0.75; pointer-events: none; }
+.mock-menu a.done .state { color: var(--ok); }
+
+/* ---- Part / passage tabs ---- */
+.part-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.part-tab {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--brand);
+  background: var(--card);
+  color: var(--brand);
+  cursor: pointer;
+}
+.part-tab.active { background: var(--brand); color: var(--on-brand); }
+.part-h { color: var(--heading); margin: 0 0 12px; }
+.part-q { color: var(--muted); font-size: 0.9rem; font-weight: 600; margin: 0 0 6px; }
+.part-h .part-q { margin-left: 8px; }
+.spend { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
+.standfirst { color: var(--muted); }
+.audio-state { margin: 0; font-weight: 600; color: var(--brand); }
+
+.box-title { margin: 0 0 8px; }
+.n-title { font-size: 1.05rem; margin: 0 0 8px; }
+.n-h { margin: 12px 0 2px; }
+.content li.sb { list-style: circle; margin-left: 1.2em; }
+.stem { line-height: 1.5; }
+.q .stem { margin-left: 4px; }
+.match-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.match-input { padding-left: 2.4em; }
+
+/* Layout: one pane (Listening) or passage + questions (Reading), with the number bar at the bottom. */
+@media (min-width: 900px) {
+  body.mock.reading main.single { grid-template-columns: minmax(0, 1fr); }
+  body.mock .parts { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  body.mock .parts > .part:not([hidden]) { flex: 1 1 auto; min-height: 0; display: flex; }
+  body.mock .parts > .part > .split { flex: 1 1 auto; min-height: 0; }
+}
+body.mock main.single .splitter { display: none; }
+.part[hidden], .name-overlay[hidden] { display: none !important; }
+@media (max-width: 899px) {
+  .part-tabs { padding: 8px 12px; }
+}
+
+/* ---- Warnings ---- */
+.name-box { max-height: 92vh; overflow-y: auto; }
+.name-box .rules { font-size: 0.95rem; }
+.warn-count { font-weight: 800; color: var(--danger); }
+#modal { z-index: 200; }
+.sound-row { margin: 8px 0; }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+[hidden]{display:none !important}
