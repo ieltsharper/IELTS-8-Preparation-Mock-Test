@@ -170,3 +170,4 @@ body.mock main.single .splitter { display: none; }
 .res-table tr.wrong td.mark { color: var(--danger); }
 .res-table tr.wrong { background: var(--danger-soft); }
 .res-table .blank { color: var(--muted); font-style: italic; }
+.res-guide { margin: 1rem 0 0; }

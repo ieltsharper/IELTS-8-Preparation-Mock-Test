@@ -106,7 +106,10 @@
               return '<tr class="' + (i.ok ? 'right' : 'wrong') + '"><td class="q">' + i.q + '</td><td>' +
                 (i.given ? esc(i.given) : '<span class="blank">(blank)</span>') + '</td><td>' + esc(i.right) +
                 '</td><td class="mark" aria-label="' + (i.ok ? 'correct' : 'wrong') + '">' + (i.ok ? '✓' : '✗') + '</td></tr>';
-            }).join('') + '</tbody></table></section>';
+            }).join('') + '</tbody></table>' +
+            '<p class="res-guide"><a class="btn" href="explanations/' + (sec.section === 'listening' ? 'listening' : 'reading') +
+            '-explanations.pdf" target="_blank" rel="noopener">Open the detailed explanations for ' + (sec.section === 'listening' ? 'Listening' : 'Reading') +
+            ' (PDF)</a></p></section>';
         });
         out.innerHTML = '<p class="res-score">Total: <strong>' + total + ' / ' + max + '</strong></p>' + html;
       }).catch(function () { wait.hidden = true; err.textContent = 'No connection. Check your internet and reload this page.'; });
