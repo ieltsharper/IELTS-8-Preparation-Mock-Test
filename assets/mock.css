@@ -190,3 +190,4 @@ body.mock main.single .splitter { display: none; }
 .teacher-bar .tb-group { display: inline-flex; gap: 6px; }
 .teacher-bar .btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
 .teacher-bar .tb-time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--heading); }
+body.teacher .toolbar .actions a.btn { text-decoration: none; }

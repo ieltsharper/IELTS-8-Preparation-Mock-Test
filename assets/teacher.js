@@ -1,6 +1,7 @@
-/* IELTS 8 Preparation Mock Test: Teacher mode (Listening).
- * For the teacher going over the answers in class: free play, pause, rewind and part choice.
- * Nothing is saved or sent. The page opens only for a signed-in teacher or admin of the portal. */
+/* IELTS 8 Preparation Mock Test: Teacher mode (Listening and Reading).
+ * For the teacher going over the answers in class. Listening: free play, pause, rewind and part choice.
+ * Reading: all three passages, no timer. Nothing is saved or sent.
+ * The page opens only for a signed-in teacher or admin of the portal. */
 (function () {
   'use strict';
 
@@ -12,7 +13,7 @@
   function token() { try { return localStorage.getItem('portal.session'); } catch (e) { return null; } }
 
   var body = document.body, gate = $('#gate'), msg = $('#gate-msg'), aud = $('#aud');
-  var srcs = (aud.getAttribute('data-parts') || '').split(',');
+  var srcs = aud ? (aud.getAttribute('data-parts') || '').split(',') : [];
   var curPart = 0, loaded = -1;
 
   function denied(text) {
@@ -38,8 +39,10 @@
   }).catch(function () { denied('No connection. Check your internet and open this page again.'); });
 
   function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
-  function showTime() { $('#t-time').textContent = fmt(aud.currentTime) + ' / ' + fmt(aud.duration); }
-  function note() { $('#audio-state').textContent = 'Part ' + (curPart + 1) + ' of ' + srcs.length + (aud.paused ? ' · paused' : ' · playing'); }
+  function showTime() { if (aud) $('#t-time').textContent = fmt(aud.currentTime) + ' / ' + fmt(aud.duration); }
+  function note() {
+    if (aud) $('#audio-state').textContent = 'Part ' + (curPart + 1) + ' of ' + srcs.length + (aud.paused ? ' · paused' : ' · playing');
+  }
 
   function showPart(p, noScroll) {
     $$('.part').forEach(function (d) { d.hidden = d.getAttribute('data-part') !== String(p); });
@@ -47,10 +50,11 @@
     if (!noScroll) $$('.pane').forEach(function (x) { x.scrollTop = 0; });
     window.scrollTo(0, 0);
   }
-  // Loads the recording of a part (paused) unless it is already loaded.
+  // Shows a part or passage; in Listening it also loads that recording (paused) unless it is already loaded.
   function loadPart(i, autoplay) {
     curPart = i;
     showPart(i + 1);
+    if (!aud) return;
     if (loaded !== i) {
       var rate = aud.playbackRate;
       aud.src = srcs[i]; loaded = i;
@@ -64,21 +68,7 @@
     aud.currentTime = Math.max(0, aud.duration ? Math.min(t, aud.duration) : t);
   }
 
-  function start() {
-    gate.hidden = true;
-    body.classList.remove('locked');
-    $$('.part-tab').forEach(function (t) {
-      t.addEventListener('click', function () { loadPart(parseInt(t.getAttribute('data-part'), 10) - 1, false); });
-    });
-    $$('.nav-btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var item = document.getElementById('item-q' + b.getAttribute('data-nav'));
-        if (!item) return;
-        var part = item.closest('.part');
-        if (part) { var i = parseInt(part.getAttribute('data-part'), 10) - 1; if (i !== curPart) loadPart(i, false); showPart(i + 1, true); }
-        item.scrollIntoView({ block: 'center' });
-      });
-    });
+  function startAudio() {
     // The next recording follows when one ends, as in the test; the teacher can stop or move at any time.
     aud.addEventListener('ended', function () { if (curPart + 1 < srcs.length) loadPart(curPart + 1, true); else note(); });
     ['play', 'pause', 'seeked', 'timeupdate', 'loadedmetadata', 'durationchange'].forEach(function (ev) {
@@ -101,6 +91,47 @@
       else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(e.shiftKey ? -10 : -5); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); jump(e.shiftKey ? 10 : 5); }
     });
+  }
+
+  // Reading: the bar between passage and questions can be dragged (double click resets it).
+  function startSplitters() {
+    $$('.splitter').forEach(function (sp) {
+      var split = sp.parentNode;
+      function set(pct) { split.style.setProperty('--left', Math.max(20, Math.min(80, pct)) + '%'); }
+      sp.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add('dragging'); body.classList.add('resizing');
+        function move(ev) { var r = split.getBoundingClientRect(); set((ev.clientX - r.left) * 100 / r.width); }
+        function up() {
+          sp.classList.remove('dragging'); body.classList.remove('resizing');
+          sp.removeEventListener('pointermove', move); sp.removeEventListener('pointerup', up);
+        }
+        sp.addEventListener('pointermove', move); sp.addEventListener('pointerup', up);
+      });
+      sp.addEventListener('dblclick', function () { set(50); });
+      sp.addEventListener('keydown', function (e) {
+        var cur = parseFloat(split.style.getPropertyValue('--left')) || 50;
+        if (e.key === 'ArrowLeft') { set(cur - 3); e.preventDefault(); } else if (e.key === 'ArrowRight') { set(cur + 3); e.preventDefault(); }
+      });
+    });
+  }
+
+  function start() {
+    gate.hidden = true;
+    body.classList.remove('locked');
+    $$('.part-tab').forEach(function (t) {
+      t.addEventListener('click', function () { loadPart(parseInt(t.getAttribute('data-part'), 10) - 1, false); });
+    });
+    $$('.nav-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var item = document.getElementById('item-q' + b.getAttribute('data-nav'));
+        if (!item) return;
+        var part = item.closest('.part');
+        if (part) { var i = parseInt(part.getAttribute('data-part'), 10) - 1; if (i !== curPart) loadPart(i, false); showPart(i + 1, true); }
+        item.scrollIntoView({ block: 'center' });
+      });
+    });
+    if (aud) startAudio();
+    startSplitters();
     loadPart(0, false);
   }
 })();
