@@ -58,7 +58,8 @@ body.mock-home input[type='text'] { -webkit-user-select: text; user-select: text
 body.locked main,
 body.locked .part-tabs,
 body.locked .progress-bar,
-body.locked .toolbar { visibility: hidden; }
+body.locked .toolbar,
+body.locked .teacher-bar { visibility: hidden; }
 
 .shield { display: none; }
 body.away .shield {
@@ -171,3 +172,21 @@ body.mock main.single .splitter { display: none; }
 .res-table tr.wrong { background: var(--danger-soft); }
 .res-table .blank { color: var(--muted); font-style: italic; }
 .res-guide { margin: 1rem 0 0; }
+
+/* Question numbers: the badge sits inside the left edge of its answer box, centred on the box. */
+.qn { vertical-align: middle; line-height: 1; }
+.content li, .content p { line-height: 2.1; }
+.gap { position: relative; display: inline-flex; align-items: center; vertical-align: middle; gap: 0; }
+.gap .qn { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); z-index: 1; pointer-events: none; }
+.gap input[type='text'], .gap select { height: 2.2rem; box-sizing: border-box; padding: 0 8px 0 calc(1.9em + 14px); }
+.gap input[type='text'] { width: 10.5em; }
+.match-row { align-items: center; }
+.match-input select { height: 2.2rem; }
+.progress-bar .nav-btn { display: inline-grid; place-items: center; padding: 0; line-height: 1; }
+
+/* ---- Teacher mode (teacher.html) ---- */
+.teacher-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 10px 20px; background: var(--brand-soft); border-bottom: 1px solid var(--line); }
+.teacher-bar audio { flex: 1 1 320px; min-width: 260px; max-width: 560px; height: 40px; }
+.teacher-bar .tb-group { display: inline-flex; gap: 6px; }
+.teacher-bar .btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.teacher-bar .tb-time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--heading); }
