@@ -166,7 +166,15 @@
         if (a) c++;
       }
       $('#answered').textContent = c;
-      $('#pb-fill').style.width = Math.round(c * 100 / TOTAL) + '%';
+      var fill = $('#pb-fill');
+      if (fill) fill.style.width = Math.round(c * 100 / TOTAL) + '%';
+      // Reading: one counter and one progress segment per passage in the bottom bar.
+      $$('.pg').forEach(function (g) {
+        var from = parseInt(g.getAttribute('data-from'), 10), to = parseInt(g.getAttribute('data-to'), 10), k = 0;
+        for (var q = from; q <= to; q++) if (isAnswered(q)) k++;
+        $('.pg-count b', g).textContent = k;
+        $('.pg-seg i', g).style.width = Math.round(k * 100 / (to - from + 1)) + '%';
+      });
       return c;
     }
     function restore() {

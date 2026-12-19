@@ -191,3 +191,19 @@ body.mock main.single .splitter { display: none; }
 .teacher-bar .btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
 .teacher-bar .tb-time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--heading); }
 body.teacher .toolbar .actions a.btn { text-decoration: none; }
+
+/* ---- Reading: passages live in the bottom bar. The open passage shows its question numbers, the others show "x of n". ---- */
+.pg-bar { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 6px 22px; padding: 6px 16px 8px; }
+.pg { display: flex; flex-direction: column; gap: 5px; }
+.pg-seg { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.pg-seg i { display: block; width: 0; height: 100%; background: var(--brand); transition: width 0.2s ease; }
+.pg-row { display: flex; align-items: center; gap: 10px; }
+.pg-label { text-transform: uppercase; letter-spacing: 0.02em; font-size: 0.8rem; padding: 4px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--heading); }
+.pg-label:hover { background: var(--brand-soft); }
+.pg-label.active { background: transparent; color: var(--brand); border-color: var(--brand); }
+.pg-count { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.pg-count b { color: var(--heading); }
+.pg-chips { display: none; gap: 4px; flex-wrap: wrap; }
+.pg:has(.pg-label.active) .pg-chips { display: flex; }
+.pg:has(.pg-label.active) .pg-count { display: none; }
+body.teacher .pg-count { display: none; }
