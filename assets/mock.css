@@ -207,3 +207,7 @@ body.teacher .toolbar .actions a.btn { text-decoration: none; }
 .pg:has(.pg-label.active) .pg-chips { display: flex; }
 .pg:has(.pg-label.active) .pg-count { display: none; }
 body.teacher .pg-count { display: none; }
+
+/* ---- Titles of the passages and parts are centred ---- */
+.passage > .part-q, .passage > h1, .part-h { text-align: center; }
+.part-h .part-q { display: inline-block; }
